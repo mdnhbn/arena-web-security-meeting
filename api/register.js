@@ -1,0 +1,31 @@
+import { db } from '../lib/supabase.js';
+import { bodyOf, json, sameOrigin } from '../lib/http.js';
+
+const clean = (value, max) => String(value || '').trim().slice(0, max);
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' });
+  if (!sameOrigin(req)) return json(res, 403, { error: 'Request origin was not accepted' });
+  const p = bodyOf(req);
+  if (p.website) return json(res, 200, { ok: true });
+  const name = clean(p.name, 100);
+  const email = clean(p.email, 254).toLowerCase();
+  const phone = clean(p.phone, 24);
+  const country = clean(p.country, 100);
+  const role = clean(p.role, 80);
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+?[0-9 ()-]{7,24}$/.test(phone) || !country || !role || p.consent !== true) {
+    return json(res, 400, { error: 'নাম, সঠিক email, phone, country, ভূমিকা ও সম্মতি পূরণ করুন।' });
+  }
+  try {
+    const client = db();
+    const { data: meeting, error: meetingError } = await client.from('meeting_settings').select('join_url').eq('id', 'default').maybeSingle();
+    if (meetingError) throw meetingError;
+    if (!meeting?.join_url) return json(res, 409, { error: 'আয়োজক এখনো meeting/group link যোগ করেননি।' });
+    const { error } = await client.from('registrations').insert({ name, email, phone, country, role });
+    if (error) throw error;
+    return json(res, 200, { ok: true, join_url: meeting.join_url });
+  } catch {
+    return json(res, 503, { error: 'Registration এখন সম্পন্ন করা যাচ্ছে না। পরে আবার চেষ্টা করুন।' });
+  }
+}
+

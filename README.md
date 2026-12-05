@@ -26,3 +26,4 @@ The event copy is the announcement supplied for the optional discussion at 9:30 
 - The admin panel can list the latest 500 registrations and update the event link/details.
 
 For an actual production use, use a strong unique admin password, keep Vercel/Supabase credentials private, and review retention needs for personal information.
+

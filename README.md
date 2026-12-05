@@ -1,6 +1,6 @@
-# Arena OF Security — discussion registration
+# Arena Web Security Student Private Meeting — registration
 
-Vercel app for the optional Cyber Security and Ethical Hacking discussion. The public form collects name, email, phone, country and role. It returns the current join link after a successful registration. Admins can change the link and event details at `/admin.html`; the new link takes effect without a redeploy.
+Vercel app for the optional Cyber Security and Ethical Hacking discussion. The public form collects name, Gmail address, phone, country and interest. It returns the current join link after a successful registration. Admins can change the link and event details at `/admin`; the new link takes effect without a redeploy. Registration data stays in a private Supabase database, not in the public GitHub repository.
 
 Attendee data and the join link are stored in a private Supabase database. They are never written to the public GitHub source repository. The public meeting-info endpoint does not reveal the link.
 
@@ -26,4 +26,3 @@ The event copy is the announcement supplied for the optional discussion at 9:30 
 - The admin panel can list the latest 500 registrations and update the event link/details.
 
 For an actual production use, use a strong unique admin password, keep Vercel/Supabase credentials private, and review retention needs for personal information.
-

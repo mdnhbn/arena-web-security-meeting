@@ -10,15 +10,17 @@ function doPost(e) {
   if (p.website) return page_('Registration received', '<p>ধন্যবাদ।</p>'); // honeypot
   const name = String(p.name || '').trim().slice(0, 100);
   const email = String(p.email || '').trim().slice(0, 254);
+  const phone = String(p.phone || '').trim().slice(0, 24);
+  const country = String(p.country || '').trim().slice(0, 100);
   const role = String(p.role || '').trim().slice(0, 80);
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !role || p.consent !== 'yes') {
-    return page_('তথ্য যাচাই করুন', '<p>নাম, সঠিক email, ভূমিকা এবং সম্মতি পূরণ করে আবার চেষ্টা করুন।</p>');
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+?[0-9 ()-]{7,24}$/.test(phone) || !country || !role || p.consent !== 'yes') {
+    return page_('তথ্য যাচাই করুন', '<p>নাম, সঠিক email, phone, country, ভূমিকা এবং সম্মতি পূরণ করে আবার চেষ্টা করুন।</p>');
   }
   if (!MEET_URL.startsWith('https://meet.google.com/')) {
     return page_('Setup অসম্পূর্ণ', '<p>আয়োজক এখনো meeting link যোগ করেননি। পরে আবার চেষ্টা করুন।</p>');
   }
   const sheet = getSheet_();
-  sheet.appendRow([new Date(), safeCell_(name), safeCell_(email), safeCell_(role)]);
+  sheet.appendRow([new Date(), safeCell_(name), safeCell_(email), safeCell_(phone), safeCell_(country), safeCell_(role)]);
   const safeUrl = escapeHtml_(MEET_URL);
   return page_('Registration complete', '<p>ধন্যবাদ, ' + escapeHtml_(name) + '! আপনার registration সম্পন্ন হয়েছে।</p>' +
     '<p><a class="meet" href="' + safeUrl + '" target="_blank" rel="noopener">Google Meet-এ যোগ দিন ↗</a></p>' +
@@ -34,7 +36,7 @@ function getSheet_() {
   } else {
     ss = SpreadsheetApp.create('Arena Web Security — Meeting Registrations');
     props.setProperty(SHEET_PROPERTY, ss.getId());
-    ss.getSheets()[0].appendRow(['Submitted at', 'Name', 'Email', 'Role']);
+    ss.getSheets()[0].appendRow(['Submitted at', 'Name', 'Email', 'Phone', 'Country', 'Role']);
   }
   return ss.getSheets()[0];
 }

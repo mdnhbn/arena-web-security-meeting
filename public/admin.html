@@ -1,7 +1,42 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f4ef"><title>Admin · Student Private Meeting</title>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070a10"><title>Admin · Student Private Meeting</title>
 <style>
-:root{color-scheme:light;--paper:#f5f4ef;--card:#fff;--ink:#20231f;--muted:#656b63;--line:#e4e5df;--green:#136c4b;--red:#a52f2f;--shadow:0 12px 36px #29362910}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;padding:30px 16px}main{max-width:1000px;margin:auto}.brand{color:var(--green);font-size:.84rem;font-weight:700;letter-spacing:.04em;margin-bottom:14px}.card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}h1{margin:0;font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.3}h2{font-size:1.28rem;margin:0}.muted,.hint,.status{color:var(--muted)}.hidden{display:none!important}form{display:grid;gap:15px;margin-top:20px}label{display:grid;gap:6px;font-weight:650}input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #d5d9d2;border-radius:8px;padding:11px 12px;width:100%}textarea{min-height:72px;resize:vertical}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px #136c4b20}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}button,.button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:10px 15px;background:var(--green);color:white;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button.secondary{background:#eef1ec;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.6}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.status{min-height:1.5em}.error{color:var(--red)}.check{display:flex;grid-template-columns:auto 1fr;align-items:flex-start;gap:9px;color:var(--ink)}.check input{width:17px;margin:5px 0 0;accent-color:var(--green)}.section-intro{margin:3px 0 0;color:var(--muted)}.copy-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.copy-grid label{font-weight:600;font-size:.92rem}.copy-grid textarea{min-height:76px}.copy-grid .wide{grid-column:1/-1}.table-wrap{overflow:auto;margin-top:16px}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--green);font-size:.88rem}td{color:#353b35;font-size:.92rem}.count{color:var(--muted);font-size:.9rem}.note{padding:12px 14px;background:#f5f6f2;border-radius:8px;color:var(--muted);font-size:.9rem}footer{margin:16px 4px;color:var(--muted);font-size:.86rem}@media(max-width:650px){.row,.copy-grid{grid-template-columns:1fr}.copy-grid .wide{grid-column:auto}}
+:root{color-scheme:dark;--bg:#070a10;--panel:#0d121c;--panel2:#101824;--ink:#ecf4ff;--muted:#9aa9ba;--line:#243243;--cyan:#64efff;--red:#ff5661;--green:#59efc0;--shadow:0 20px 60px #0009}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -12%,#142939 0,transparent 42%),radial-gradient(circle at 82% 42%,#101822 0,transparent 35%),var(--bg);color:var(--ink);font:15px/1.65 ui-monospace,"Cascadia Code","Segoe UI",system-ui,sans-serif;padding:30px 16px;position:relative}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(1px 1px at 20px 30px,#d6faff 99%,transparent),radial-gradient(1px 1px at 110px 80px,#9caebc 99%,transparent),radial-gradient(2px 2px at 190px 140px,#4dd7ef 99%,transparent);background-size:230px 180px;mask-image:linear-gradient(to bottom,#000,transparent 90%);animation:drift 100s linear infinite}
+@keyframes drift{to{background-position:0 1000px}}
+main{max-width:1080px;margin:auto;position:relative}.brand{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:4px 0 18px;display:flex;align-items:center;gap:10px;text-shadow:0 0 14px #64efff3b}.brand:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.card{margin-top:14px;background:linear-gradient(145deg,#101824f2,#0b111bf2);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,34px);box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+h1{margin:0;color:#f2f6ff;font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.3;text-shadow:0 0 18px #ff56614a}
+h2{font-size:1.2rem;margin:12px 0 0;color:var(--cyan);letter-spacing:.015em}
+.muted,.hint,.status,.section-intro{color:var(--muted)}
+.hidden{display:none!important}
+form{display:grid;gap:15px;margin-top:20px}
+label{display:grid;gap:6px;font-weight:650;color:#dce7f3}
+input,select,textarea{font:inherit;color:var(--ink);background:#080e17;border:1px solid #2b3b4f;border-radius:8px;padding:11px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:72px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--cyan);box-shadow:0 0 0 3px #64efff18,0 0 16px #64efff15}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button,.button{font:inherit;font-weight:800;border:1px solid #79f2ff80;border-radius:7px;padding:10px 15px;background:linear-gradient(110deg,#4ed9ed,#68f0dc);color:#06121a;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 20px #64efff18}
+button:hover,.button:hover{filter:brightness(1.08);box-shadow:0 0 24px #64efff30}
+button.secondary{background:#111b27;color:var(--cyan);border:1px solid #2c4555;box-shadow:none}
+button:disabled{opacity:.6}
+.status{min-height:1.5em}.error{color:#ff8b91}
+.check{display:flex;grid-template-columns:auto 1fr;align-items:flex-start;gap:9px;color:#c1cfdd}
+.check input{width:17px;margin:5px 0 0;accent-color:var(--cyan)}
+.copy-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.copy-grid label{font-weight:600;font-size:.92rem}.copy-grid textarea{min-height:76px}.copy-grid .wide{grid-column:1/-1}
+.table-wrap{overflow:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:720px;background:#080e17}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--cyan);font-size:.84rem;letter-spacing:.05em;text-transform:uppercase}
+td{color:#d6e0eb;font-size:.92rem}
+.count{color:var(--green);font-size:.88rem}
+.note{padding:12px 14px;background:#101a25;border:1px solid #213446;border-radius:8px;color:#a9bdca;font-size:.9rem}
+footer{margin:16px 4px;color:#798999;font-size:.82rem;letter-spacing:.03em}
+@media(max-width:650px){body{padding:22px 12px}.row,.copy-grid{grid-template-columns:1fr}.copy-grid .wide{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style></head><body><main>
 <div class="brand">Arena Web Security Student Private Meeting · Admin</div>
 <section id="login-card" class="card"><h1>Admin panel</h1><p class="muted">Meeting, page content, advertising ও registrations পরিচালনা করুন।</p><form id="login-form"><label>Admin password<input name="password" type="password" autocomplete="current-password" required></label><button id="login-button">Login</button></form><p id="login-status" class="status" role="status" aria-live="polite"></p></section>
@@ -33,6 +68,7 @@ settingsForm.addEventListener('submit',async e=>{e.preventDefault();const btn=do
 async function loadRegistrations(){const status=document.querySelector('#list-status'),body=document.querySelector('#registration-rows'),count=document.querySelector('#registration-count');status.textContent='';try{const data=await api('/api/admin/registrations');body.replaceChildren();for(const item of data.registrations){const tr=document.createElement('tr');for(const value of [new Date(item.created_at).toLocaleString(),item.name,item.email,item.phone,item.country,item.interest]){const td=document.createElement('td');td.textContent=value||'';tr.append(td)}body.append(tr)}count.textContent=data.registrations.length+' recent registration(s)'}catch(err){status.textContent=err.message;status.className='status error'}}
 document.querySelector('#refresh').addEventListener('click',loadRegistrations);document.querySelector('#logout').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST'})}finally{dashboard.classList.add('hidden');loginCard.classList.remove('hidden');loginStatus.textContent='Logged out.'}});showDashboard();
 </script></body></html>
+
 
 
 

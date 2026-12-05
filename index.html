@@ -26,13 +26,21 @@
       <label>Email address
         <input name="email" type="email" autocomplete="email" maxlength="254" required>
       </label>
+      <label>Phone number (country code সহ)
+        <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="যেমন: +8801XXXXXXXXX" pattern="\+?[0-9 ()-]{7,24}" required>
+      </label>
+      <label>আপনি কোন দেশ থেকে join করবেন?
+        <select name="country" id="country" required>
+          <option value="" selected disabled>দেশ বেছে নিন</option>
+        </select>
+      </label>
       <label>Web security-তে আপনার আগ্রহ বা ভূমিকা
         <select name="role" required>
           <option value="" selected disabled>একটি বেছে নিন</option>
           <option>Student / Learner</option><option>Security professional</option><option>Developer</option><option>Researcher</option><option>Other</option>
         </select>
       </label>
-      <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>আমি বুঝেছি যে registration-এর জন্য আমার নাম ও email সংরক্ষণ করা হবে।</span></label>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>আমি বুঝেছি যে registration-এর জন্য আমার নাম, email, phone number ও country private registration sheet-এ সংরক্ষণ করা হবে।</span></label>
       <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <button type="submit">Register and get meeting link</button>
       <p class="hint">Submit করার পর confirmation page-এ meeting link আসবে।</p>
@@ -43,6 +51,14 @@
   <footer style="margin:16px 4px">Arena Web Security · Group meeting registration</footer>
 </main>
 <script>
+  const countryNames = `Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cabo Verde|Cambodia|Cameroon|Canada|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo (Republic of the)|Costa Rica|Côte d’Ivoire|Croatia|Cuba|Cyprus|Czechia|Democratic Republic of the Congo|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|São Tomé and Príncipe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Yemen|Zambia|Zimbabwe`.split('|');
+  const countrySelect = document.querySelector('#country');
+  countryNames.forEach(name => {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    countrySelect.appendChild(option);
+  });
   const form = document.querySelector('#registration');
   const status = document.querySelector('#status');
   form.addEventListener('submit', (e) => {

@@ -1,25 +1,29 @@
-# Arena Web Security meeting registration
+# Arena OF Security — discussion registration
 
-GitHub Pages-এ রাখা static page + Google Apps Script backend। Apps Script registration-এর নাম, email, phone number, country ও role একটি private Google Sheet-এ রাখে এবং সফল submission-এর পরে Meet link দেখায়।
+Vercel app for the optional Cyber Security and Ethical Hacking discussion. The public form collects name, email, phone, country and role. It returns the current join link after a successful registration. Admins can change the link and event details at `/admin.html`; the new link takes effect without a redeploy.
 
-## 1. Meet link ও backend তৈরি করুন
+Attendee data and the join link are stored in a private Supabase database. They are never written to the public GitHub source repository. The public meeting-info endpoint does not reveal the link.
 
-1. Google Meet-এ meeting তৈরি করে আসল `https://meet.google.com/...` link নিন। এই starter link তৈরি করে না।
-2. [script.google.com](https://script.google.com)-এ নতুন standalone project খুলুন। `Code.gs`-এর code paste করুন এবং `MEET_URL`-এ আপনার Meet link বসান।
-3. **Deploy → New deployment → Web app** বেছে নিন। **Execute as: Me** এবং access **Anyone** দিন, তারপর Deploy করুন। প্রথমবার Google authorization চাইবে।
-4. Apps Script deployment URL কপি করুন। প্রথম submission-এ script আপনার Google account-এ private registration spreadsheet বানাবে; সেখান থেকে নাম/email দেখবেন।
+## Deploy with Vercel and GitHub
 
-## 2. HTML configure করুন
+1. Push this project to the root of the GitHub repository connected to Vercel. Vercel builds and hosts the site; GitHub is the source repository.
+2. Create a Supabase project. Open **SQL Editor**, run [schema.sql](schema.sql), and copy the project URL and **service role** key from Project Settings → API. The service-role key is server-only; never add it to a `public/` file.
+3. In Vercel project settings, add these environment variables for Production (and Preview if needed):
+   - `SUPABASE_URL`: Supabase project URL
+   - `SUPABASE_SERVICE_ROLE_KEY`: service-role key
+   - `ADMIN_PASSWORD`: a unique, long admin password
+   - `SESSION_SECRET`: a random secret of at least 32 characters
+4. Redeploy after adding the variables. Open `https://YOUR-VERCEL-DOMAIN/admin.html`, sign in, and save the event title, date, Bangladesh time and join link.
+5. Share the Vercel homepage URL with students. After a form submission, the current join link appears. If an admin changes the URL, the next successful registration receives the updated link; no build is needed.
 
-`index.html`-এ form-এর `action="YOUR_APPS_SCRIPT_WEB_APP_URL"`-এর জায়গায় deployment URL বসান। Meeting details box-এ তারিখ, সময় ও time zone লিখুন।
+The event copy is the announcement supplied for the optional discussion at 9:30 PM Bangladesh time. Admin settings let you change the displayed date and time.
 
-## 3. GitHub-এ প্রকাশ করুন
+## Admin and attendee data
 
-`index.html` GitHub repository-র root-এ রাখুন; `Code.gs`-কে Apps Script project-এ রাখুন। GitHub repository-তে **Settings → Pages** থেকে `Deploy from a branch` বেছে `main` এবং `/ (root)` publish করুন। প্রকাশিত Pages URL participants-দের দিন।
+- Admin sessions use a signed, HttpOnly, Secure, SameSite=Strict cookie and expire after eight hours.
+- Only the server-side API uses the Supabase service-role key. Row-level security is enabled with no public policies.
+- Registration details are visible only in the authenticated admin panel and private Supabase database.
+- The admin panel can list the latest 500 registrations and update the event link/details.
 
-## Form-এ কী সংগ্রহ হয়
-
-নাম, email, phone number, country, ভূমিকা এবং consent। এসব personal information private Google Sheet-এ থাকবে, public GitHub repository-তে নয়। Email/phone শুধু registration পরিচালনার জন্য ব্যবহার করুন এবং Sheet access সীমিত রাখুন। Apps Script-এ basic validation ও honeypot spam field আছে; production-এ বেশি registration বা abuse হলে CAPTCHA/stronger rate limit যোগ করুন।
-
-> Meet URL submit করার পর দেখালেও এটি password gate নয়—link পেলে participant সেটি অন্যদের সঙ্গে share করতে পারেন।
+For an actual production use, use a strong unique admin password, keep Vercel/Supabase credentials private, and review retention needs for personal information.
 

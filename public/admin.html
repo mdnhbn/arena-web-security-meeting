@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <title>Admin · Arena OF Security</title>
+  <title>Admin · Arena Web Security Student Private Meeting</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--line:#293a53;--text:#edf4ff;--muted:#a7b6cc;--accent:#79f2c0;--blue:#90b7ff}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 84% 0,#17344a 0,transparent 44%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px}main{width:min(100%,1000px);margin:auto}.brand{color:var(--accent);font-size:.82rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.card{margin-top:15px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);box-shadow:0 20px 70px #0004}h1{margin:5px 0;font-size:clamp(1.7rem,4vw,2.4rem)}h2{font-size:1.25rem;margin:0 0 6px}.muted,.hint{color:var(--muted)}form{display:grid;gap:15px;margin-top:22px}label{display:grid;gap:6px;font-weight:650}input{font:inherit;color:var(--text);background:#0b1525;border:1px solid #34465f;border-radius:9px;padding:12px 13px;width:100%}input:focus{outline:2px solid var(--blue);outline-offset:2px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}button,.button{font:inherit;font-weight:750;border:0;border-radius:9px;padding:11px 15px;background:var(--accent);color:#071b16;cursor:pointer;text-decoration:none;display:inline-block}button.secondary{background:#26364d;color:var(--text)}button:disabled{opacity:.6}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.status{min-height:1.5em;color:var(--muted)}.error{color:#ffb4b4}.hidden{display:none!important}.table-wrap{overflow:auto;margin-top:18px}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--accent);font-size:.9rem}td{color:#dce7f6;font-size:.94rem}.count{color:var(--muted);font-size:.9rem}footer{margin:16px 4px;color:var(--muted);font-size:.88rem}@media(max-width:620px){.row{grid-template-columns:1fr}}
@@ -12,7 +12,7 @@
 </head>
 <body>
 <main>
-  <div class="brand">Arena OF Security · Admin</div>
+  <div class="brand">Arena Web Security Student Private Meeting · Admin</div>
   <section id="login-card" class="card">
     <h1>Admin panel</h1><p class="muted">আলোচনা সভার join link ও registration পরিচালনা করুন।</p>
     <form id="login-form"><label>Admin password<input name="password" type="password" autocomplete="current-password" required></label><button id="login-button">Login</button></form>
@@ -31,7 +31,7 @@
     </section>
     <section class="card">
       <div class="top"><div><h2>Registrations</h2><div id="registration-count" class="count">Loading…</div></div><button id="refresh" class="secondary" type="button">Refresh</button></div>
-      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Name</th><th>Email</th><th>Phone</th><th>Country</th><th>Role</th></tr></thead><tbody id="registration-rows"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Time</th><th>Name</th><th>Gmail</th><th>Phone</th><th>Country</th><th>Interest</th></tr></thead><tbody id="registration-rows"></tbody></table></div>
       <p id="list-status" class="status" role="status"></p>
     </section>
   </div>
@@ -44,11 +44,10 @@
   async function showDashboard(){try{const cfg=await api('/api/admin/config');loginCard.classList.add('hidden');dashboard.classList.remove('hidden');const form=document.querySelector('#settings-form');for(const key of ['title','meeting_date','time_zone','join_url'])form.elements[key].value=cfg[key]||'';await loadRegistrations();}catch{}}
   loginForm.addEventListener('submit',async e=>{e.preventDefault();loginStatus.textContent='Checking…';try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:loginForm.elements.password.value})});loginForm.reset();await showDashboard();if(dashboard.classList.contains('hidden'))loginStatus.textContent='Database বা admin settings পাওয়া যায়নি। Vercel environment variables ও Supabase setup দেখুন.';}catch(err){loginStatus.textContent=err.message;loginStatus.className='status error';}});
   document.querySelector('#settings-form').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,btn=document.querySelector('#save-button');btn.disabled=true;const status=document.querySelector('#settings-status');status.textContent='Saving…';try{await api('/api/admin/config',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(f).entries()))});status.textContent='Saved. নতুন registration-এ updated link সঙ্গে সঙ্গে ব্যবহার হবে.';status.className='status';}catch(err){status.textContent=err.message;status.className='status error';}finally{btn.disabled=false;}});
-  async function loadRegistrations(){const status=document.querySelector('#list-status'),body=document.querySelector('#registration-rows'),count=document.querySelector('#registration-count');status.textContent='';try{const data=await api('/api/admin/registrations');body.replaceChildren();for(const item of data.registrations){const tr=document.createElement('tr');const stamp=new Date(item.created_at).toLocaleString();for(const value of [stamp,item.name,item.email,item.phone,item.country,item.role]){const td=document.createElement('td');td.textContent=value||'';tr.appendChild(td);}body.appendChild(tr);}count.textContent=data.registrations.length+' recent registration(s)';}catch(err){status.textContent=err.message;status.className='status error';}}
+  async function loadRegistrations(){const status=document.querySelector('#list-status'),body=document.querySelector('#registration-rows'),count=document.querySelector('#registration-count');status.textContent='';try{const data=await api('/api/admin/registrations');body.replaceChildren();for(const item of data.registrations){const tr=document.createElement('tr');const stamp=new Date(item.created_at).toLocaleString();for(const value of [stamp,item.name,item.email,item.phone,item.country,item.interest]){const td=document.createElement('td');td.textContent=value||'';tr.appendChild(td);}body.appendChild(tr);}count.textContent=data.registrations.length+' recent registration(s)';}catch(err){status.textContent=err.message;status.className='status error';}}
   document.querySelector('#refresh').addEventListener('click',loadRegistrations);
   document.querySelector('#logout').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST'});}finally{dashboard.classList.add('hidden');loginCard.classList.remove('hidden');loginStatus.textContent='Logged out.';}});
   showDashboard();
 </script>
 </body>
 </html>
-

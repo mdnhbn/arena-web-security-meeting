@@ -59,7 +59,8 @@
   async function refreshMeeting(){try{const r=await fetch('/api/meeting',{cache:'no-store'});if(!r.ok)return;const m=await r.json();if(m.meeting_date)dateEl.textContent=m.meeting_date;if(m.time_zone)timeEl.textContent=m.time_zone;}catch{}}
   refreshMeeting(); setInterval(refreshMeeting,30000);
   const form=document.querySelector('#registration'), status=document.querySelector('#status'), button=document.querySelector('#submit'), result=document.querySelector('#result'), newRegistration=document.querySelector('#new-registration');
-  newRegistration.addEventListener('click',()=>{form.reset();button.disabled=false;button.textContent='Register and get join link';result.hidden=true;newRegistration.hidden=true;status.textContent='';status.className='hint';form.elements.name.focus();});
+  let registrationComplete=false;
+  newRegistration.addEventListener('click',()=>{registrationComplete=false;form.reset();button.disabled=false;button.textContent='Register and get join link';result.hidden=true;newRegistration.hidden=true;status.textContent='';status.className='hint';form.elements.name.focus();});
   form.addEventListener('submit',async e=>{
     e.preventDefault(); status.textContent='তথ্য পাঠানো হচ্ছে…'; status.className='hint'; button.disabled=true; result.hidden=true;
     const data=Object.fromEntries(new FormData(form).entries()); data.consent=form.elements.consent.checked;
@@ -67,9 +68,9 @@
       const response=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
       const answer=await response.json(); if(!response.ok)throw new Error(answer.error||'Registration সম্পন্ন হয়নি।');
       status.textContent='';
-      result.replaceChildren(); const title=document.createElement('h3'); title.className='success-title'; title.textContent='✓ Registration সম্পন্ন হয়েছে'; const note=document.createElement('p'); note.className='success-note'; note.textContent='আপনার পূরণ করা তথ্য উপরে রাখা হয়েছে। আবার জমা না দিয়ে নিচের link থেকে আলোচনা সভায় যোগ দিন।'; const label=document.createElement('p'); label.textContent='আলোচনা সভায় যোগ দিতে:'; const link=document.createElement('a'); link.href=answer.join_url; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent='Join discussion ↗'; result.append(title,note,label,link); result.hidden=false; button.disabled=true; button.textContent='Registration সম্পন্ন ✓'; newRegistration.hidden=false;
+      result.replaceChildren(); const title=document.createElement('h3'); title.className='success-title'; title.textContent='✓ Registration সম্পন্ন হয়েছে'; const note=document.createElement('p'); note.className='success-note'; note.textContent='আপনার পূরণ করা তথ্য উপরে রাখা হয়েছে। আবার জমা না দিয়ে নিচের link থেকে আলোচনা সভায় যোগ দিন।'; const label=document.createElement('p'); label.textContent='আলোচনা সভায় যোগ দিতে:'; const link=document.createElement('a'); link.href=answer.join_url; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent='Join discussion ↗'; result.append(title,note,label,link); result.hidden=false; registrationComplete=true; button.textContent='Registration সম্পন্ন ✓'; newRegistration.hidden=false;
     }catch(err){status.textContent=err.message||'সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।'; status.className='hint error';}
-    finally{button.disabled=false;}
+    finally{button.disabled=registrationComplete;}
   });
 </script>
 </body>

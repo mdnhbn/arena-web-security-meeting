@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Arena Web Security — Group Meeting</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--line:#26364d;--text:#edf4ff;--muted:#a7b6cc;--accent:#79f2c0;--blue:#90b7ff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0,#17344a 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;padding:28px}
+    main{width:min(100%,680px)}.eyebrow{color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.card{margin-top:12px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,6vw,48px);box-shadow:0 24px 80px #0005}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.08;letter-spacing:-.04em;margin:10px 0 14px}.intro{color:var(--muted);max-width:55ch;margin:0 0 28px}.event{display:flex;gap:12px;align-items:flex-start;padding:15px 17px;margin-bottom:27px;border:1px solid var(--line);border-radius:14px;background:#0b1525;color:var(--muted)}.event strong{display:block;color:var(--text)}form{display:grid;gap:17px}label{display:grid;gap:7px;font-weight:650}input,select{font:inherit;color:var(--text);background:#0b1525;border:1px solid #34465f;border-radius:10px;padding:12px 14px;width:100%}input:focus,select:focus{outline:2px solid var(--blue);outline-offset:2px}.consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.9rem}.consent input{width:18px;margin:3px 0 0;accent-color:var(--accent)}button{font:inherit;font-weight:750;border:0;border-radius:10px;padding:13px 17px;background:var(--accent);color:#071b16;cursor:pointer}button:hover{filter:brightness(1.08)}.hint,footer{font-size:.85rem;color:var(--muted)}.success{margin-top:24px;padding:20px;border:1px solid #2c8764;border-radius:14px;background:#10271f}.success a{color:var(--accent);font-weight:700}.hidden{display:none}.error{color:#ffb4b4}.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Arena Web Security</div>
+  <section class="card">
+    <h1>Group meeting-এ যোগ দিন</h1>
+    <p class="intro">অংশগ্রহণের আগে নিচের registration form পূরণ করুন। সফলভাবে submit হলে Google Meet-এর link দেখানো হবে।</p>
+    <div class="event" aria-label="Meeting details"><span aria-hidden="true">◷</span><div><strong>Meeting details</strong>তারিখ, সময় ও time zone এখানে যোগ করুন</div></div>
+    <!-- আপনার deployed Google Apps Script Web App URL action-এ বসান। -->
+    <form id="registration" action="YOUR_APPS_SCRIPT_WEB_APP_URL" method="post">
+      <label>আপনার নাম
+        <input name="name" autocomplete="name" maxlength="100" required>
+      </label>
+      <label>Email address
+        <input name="email" type="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label>Web security-তে আপনার আগ্রহ বা ভূমিকা
+        <select name="role" required>
+          <option value="" selected disabled>একটি বেছে নিন</option>
+          <option>Student / Learner</option><option>Security professional</option><option>Developer</option><option>Researcher</option><option>Other</option>
+        </select>
+      </label>
+      <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>আমি বুঝেছি যে registration-এর জন্য আমার নাম ও email সংরক্ষণ করা হবে।</span></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">Register and get meeting link</button>
+      <p class="hint">Submit করার পর confirmation page-এ meeting link আসবে।</p>
+    </form>
+    <p id="status" class="hint" role="status" aria-live="polite"></p>
+    <noscript><p class="error">এই form submit করতে JavaScript চালু থাকতে হবে।</p></noscript>
+  </section>
+  <footer style="margin:16px 4px">Arena Web Security · Group meeting registration</footer>
+</main>
+<script>
+  const form = document.querySelector('#registration');
+  const status = document.querySelector('#status');
+  form.addEventListener('submit', (e) => {
+    if (form.action.includes('YOUR_APPS_SCRIPT_WEB_APP_URL')) {
+      e.preventDefault();
+      status.textContent = 'Setup বাকি: form-এর action-এ Apps Script Web App URL বসান।';
+      status.className = 'hint error';
+      return;
+    }
+    status.textContent = 'Registration পাঠানো হচ্ছে…';
+  });
+</script>
+</body>
+</html>
+
+

@@ -1,78 +1,55 @@
 <!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1220">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="Cyber Security ও Ethical Hacking শিক্ষার্থীদের আলোচনা সভার registration page।">
   <title>Arena Web Security Student Private Meeting</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--line:#293a53;--text:#edf4ff;--muted:#a7b6cc;--accent:#79f2c0;--blue:#90b7ff;--success:#10271f}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 84% 0,#17344a 0,transparent 44%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px}
-    main{width:min(100%,820px);margin:auto}.brand{color:var(--accent);font-size:.82rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.card{margin-top:12px;background:color-mix(in srgb,var(--panel) 95%,transparent);border:1px solid var(--line);border-radius:22px;padding:clamp(23px,5vw,44px);box-shadow:0 24px 80px #0005}.tag{display:inline-block;color:var(--accent);border:1px solid #31634f;background:#11291f;border-radius:999px;padding:4px 11px;font-size:.83rem;font-weight:650}h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.14;letter-spacing:-.035em;margin:14px 0}.announcement{color:#d7e2f2}.announcement p{margin:13px 0}.event{display:flex;gap:14px;flex-wrap:wrap;margin:22px 0;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:#0b1525}.event strong{color:var(--text)}.event span{color:var(--accent)}.divider{height:1px;background:var(--line);margin:27px 0}h2{font-size:1.3rem;margin:0 0 7px}form{display:grid;gap:16px;margin-top:18px}label{display:grid;gap:7px;font-weight:650}input,select{font:inherit;color:var(--text);background:#0b1525;border:1px solid #34465f;border-radius:10px;padding:12px 14px;width:100%}input:focus,select:focus{outline:2px solid var(--blue);outline-offset:2px}.consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.9rem}.consent input{width:18px;margin:4px 0 0;accent-color:var(--accent)}button{font:inherit;font-weight:750;border:0;border-radius:10px;padding:13px 17px;background:var(--accent);color:#071b16;cursor:pointer}button:hover{filter:brightness(1.08)}button:disabled{opacity:.7;cursor:default}.secondary{margin-top:12px;background:#26364d;color:var(--text);border:1px solid #40536e}.hint,footer{font-size:.88rem;color:var(--muted)}.notice{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;color:var(--muted);background:#0b1525}.error{color:#ffb4b4}.success{margin-top:18px;padding:20px;border:1px solid #2c8764;border-radius:14px;background:var(--success)}.success-title{margin:0 0 6px;color:var(--accent);font-size:1.15rem}.success p{margin:8px 0}.success-note{color:#c0d6cb;font-size:.93rem}.success a{display:inline-block;margin-top:7px;color:#061b15;background:var(--accent);padding:10px 14px;border-radius:9px;text-decoration:none;font-weight:750}.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}footer{margin:16px 4px}
+    :root{color-scheme:light;--paper:#f5f4ef;--card:#fff;--ink:#20231f;--muted:#656b63;--line:#e4e5df;--green:#136c4b;--green-soft:#edf6f0;--red:#a52f2f;--shadow:0 16px 48px #29362912}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif;padding:36px 18px}main{max-width:780px;margin:auto}.topline{display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--muted);font-size:.84rem;margin-bottom:14px}.topline span:first-child{font-weight:700;color:var(--green);letter-spacing:.04em}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,48px);box-shadow:var(--shadow)}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:650;font-size:.88rem}.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}h1{font-size:clamp(2rem,6vw,3.15rem);line-height:1.25;letter-spacing:-.035em;margin:14px 0 12px}p{margin:12px 0}.lead{font-size:1.06rem;color:#454b45}.event{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0;padding:17px 19px;border:1px solid #dbe8de;border-radius:12px;background:var(--green-soft)}.event-item small{display:block;color:var(--muted);font-size:.8rem}.event-item strong{color:var(--green);font-weight:700}.announcement{color:#4e544d}.notice{margin-top:22px;padding:15px 17px;border-left:3px solid var(--green);background:#f8f9f6;color:#495149}.rule{height:1px;background:var(--line);margin:30px 0}.form-head h2{font-size:1.35rem;margin:0 0 4px}.hint,footer{font-size:.9rem;color:var(--muted)}form{display:grid;gap:16px;margin-top:22px}.field{display:grid;gap:6px;font-weight:650}.field input,.field select{font:inherit;color:var(--ink);background:#fff;border:1px solid #d5d9d2;border-radius:9px;padding:12px 13px;width:100%;transition:border-color .15s,box-shadow .15s}.field input:focus,.field select:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px #136c4b20}.consent{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.88rem}.consent input{width:17px;height:17px;margin:5px 0 0;accent-color:var(--green);flex:none}button,.join-link{font:inherit;font-weight:700;border:0;border-radius:9px;padding:13px 17px;background:var(--green);color:white;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center}button:hover,.join-link:hover{background:#0e593c}button:disabled{opacity:.65;cursor:default}.secondary{margin-top:12px;background:#eef1ec;color:var(--ink);border:1px solid var(--line)}.secondary:hover{background:#e3e8e1}.status{min-height:1.5em}.error{color:var(--red)}.success{margin-top:18px;padding:19px;border:1px solid #c5dfce;border-radius:12px;background:#f1f8f3}.success h3{margin:0 0 6px;color:var(--green);font-size:1.1rem}.success p{margin:6px 0;color:#4d584f}.success .join-link{margin-top:8px}.ad-slot{margin:20px 0;min-height:0}.ad-slot iframe{display:block;width:100%;min-height:100px;border:0;border-radius:8px}.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}footer{margin:16px 4px}.privacy{font-size:.82rem;color:var(--muted);margin-top:16px}@media(max-width:540px){body{padding:20px 12px}.event{grid-template-columns:1fr}.topline{align-items:flex-start;flex-direction:column;gap:3px}}
   </style>
 </head>
-<body>
-<main>
-  <div class="brand">Arena Web Security Student Private Meeting</div>
-  <section class="card">
-    <span class="tag">Cyber Security · Ethical Hacking</span>
-    <h1>আসসালামু আলাইকুম সবাইকে।</h1>
-    <div class="announcement">
-      <p>আমাদের যারা <strong>Cyber Security ও Ethical Hacking</strong> নিয়ে শিখছি এবং কাজ করছি, তাদের পারস্পরিক জ্ঞান, অভিজ্ঞতা ও দক্ষতা বিনিময়ের লক্ষ্যে আজ একটি আলোচনা সভার আয়োজন করা হয়েছে।</p>
-    </div>
-    <div class="event" aria-label="আলোচনা সভার সময়">
-      <span><strong>📅 তারিখ:</strong> <b id="meeting-date">আজ</b></span>
-      <span><strong>🕤 শুরুর সময়:</strong> <b id="meeting-time">বাংলাদেশ সময় রাত ৯:৩০ মিনিট</b></span>
-    </div>
-    <div class="announcement">
-      <p>মিটিংয়ে সবাইকে আন্তরিকভাবে অংশগ্রহণের আমন্ত্রণ জানানো হচ্ছে। তবে মিটিংয়ে উপস্থিতি সম্পূর্ণ ঐচ্ছিক। ব্যক্তিগত বা অন্য কোনো কারণে কেউ অংশগ্রহণ করতে না পারলেও কোনো সমস্যা নেই।</p>
-      <p>এই আলোচনায় আমরা নিজেদের শেখার অভিজ্ঞতা, অর্জিত দক্ষতা, কাজের অগ্রগতি এবং Cyber Security ও Ethical Hacking-সংক্রান্ত বিভিন্ন গুরুত্বপূর্ণ বিষয় নিয়ে মতবিনিময় করব।</p>
-      <p>আশা করছি, যারা সময় ও সুযোগ পাবেন, তারা স্বতঃস্ফূর্তভাবে অংশগ্রহণ করবেন এবং নিজেদের মূল্যবান অভিজ্ঞতা ও মতামত সবার সঙ্গে শেয়ার করবেন।</p>
-      <p><strong>সবার জন্য শুভকামনা।</strong><br>ধন্যবাদ।</p>
-    </div>
-    <div class="notice">অংশগ্রহণের ইচ্ছা থাকলে ফর্মটি পূরণ করুন। Submit করার পর discussion-এর join link দেখানো হবে। উপস্থিতি ঐচ্ছিক।</div>
-    <div class="divider"></div>
-    <h2>Join link পেতে register করুন</h2>
-    <p class="hint">নাম, Gmail, phone number, country ও আগ্রহের বিষয় private registration database-এ সংরক্ষিত হবে।</p>
+<body><main>
+  <div class="topline"><span id="brand">Arena Web Security Student Private Meeting</span><span>শিক্ষার্থীদের আলোচনা সভা</span></div>
+  <article class="card">
+    <span class="eyebrow" id="eyebrow">Cyber Security · Ethical Hacking</span>
+    <h1 id="greeting">আসসালামু আলাইকুম সবাইকে।</h1>
+    <p id="introduction" class="lead"></p>
+    <div class="event" aria-label="আলোচনা সভার সময়"><div class="event-item"><small id="date-label">তারিখ</small><strong id="meeting-date">আজ</strong></div><div class="event-item"><small id="time-label">শুরুর সময়</small><strong id="meeting-time">বাংলাদেশ সময় রাত ৯:৩০ মিনিট</strong></div></div>
+    <div class="announcement"><p id="invitation"></p><p id="discussion"></p><p id="closing-note"></p><p id="closing"></p></div>
+    <div id="ad-top" class="ad-slot" hidden></div>
+    <div class="notice" id="signup-notice"></div><div class="rule"></div>
+    <section class="form-head"><h2 id="registration-heading">Join link পেতে register করুন</h2><p id="form-description" class="hint"></p></section>
+    <div id="ad-before_form" class="ad-slot" hidden></div>
     <form id="registration">
-      <label>আপনার নাম<input name="name" autocomplete="name" maxlength="100" required></label>
-      <label>Gmail address<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@gmail.com" required></label>
-      <label>Phone number (country code সহ)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="যেমন: +8801XXXXXXXXX" pattern="\+?[0-9 ()-]{7,24}" required></label>
-      <label>আপনি কোন দেশ থেকে join করবেন?<select name="country" id="country" required><option value="" selected disabled>দেশ বেছে নিন</option></select></label>
-      <label>Cyber Security ও Ethical Hacking-এ আপনার আগ্রহ<select name="interest" required><option value="" selected disabled>আগ্রহের বিষয় বেছে নিন</option><option>Web Security</option><option>Ethical Hacking / Penetration Testing</option><option>Bug Bounty</option><option>Network Security</option><option>Blue Team / SOC</option><option>Digital Forensics</option><option>শেখার অভিজ্ঞতা ও সাধারণ আলোচনা</option><option>অন্যান্য</option></select></label>
-      <label class="consent"><input type="checkbox" name="consent" required><span>আমি সম্মতি দিচ্ছি যে registration পরিচালনার জন্য আমার নাম, Gmail, phone number, country ও আগ্রহের বিষয় private database-এ সংরক্ষণ করা হবে।</span></label>
+      <label class="field"><span id="name-label">আপনার নাম</span><input name="name" autocomplete="name" maxlength="100" required></label>
+      <label class="field"><span id="email-label">Gmail address</span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@gmail.com" required></label>
+      <label class="field"><span id="phone-label">Phone number (country code সহ)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="যেমন: +8801XXXXXXXXX" pattern="\+?[0-9 ()-]{7,24}" required></label>
+      <label class="field"><span id="country-label">আপনি কোন দেশ থেকে join করবেন?</span><select name="country" id="country" required><option value="" selected disabled>দেশ বেছে নিন</option></select></label>
+      <label class="field"><span id="interest-label">Cyber Security ও Ethical Hacking-এ আপনার আগ্রহ</span><select name="interest" id="interest" required><option value="" selected disabled>আগ্রহের বিষয় বেছে নিন</option></select></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span id="consent-text"></span></label>
       <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <button id="submit" type="submit">Register and get join link</button>
     </form>
-    <p id="status" class="hint" role="status" aria-live="polite"></p>
-    <div id="result" class="success" role="region" aria-live="polite" aria-label="Registration complete" hidden></div>
+    <div id="ad-bottom" class="ad-slot" hidden></div>
+    <p id="status" class="hint status" role="status" aria-live="polite"></p>
+    <div id="result" class="success" role="region" aria-live="polite" hidden></div>
     <button id="new-registration" class="secondary" type="button" hidden>অন্য কারও registration করুন</button>
+    <p class="privacy">আপনার registration তথ্য private database-এ সংরক্ষিত থাকবে।</p>
     <noscript><p class="error">এই form ব্যবহার করতে JavaScript চালু থাকতে হবে।</p></noscript>
-  </section>
-  <footer>Arena Web Security Student Private Meeting</footer>
+  </article><footer id="footer">Arena Web Security Student Private Meeting</footer>
 </main>
 <script src="/countries.js"></script>
 <script>
-  const country = document.querySelector('#country');
-  window.COUNTRY_NAMES.forEach(name => { const option=document.createElement('option'); option.value=name; option.textContent=name; country.appendChild(option); });
-  const dateEl=document.querySelector('#meeting-date'), timeEl=document.querySelector('#meeting-time');
-  async function refreshMeeting(){try{const r=await fetch('/api/meeting',{cache:'no-store'});if(!r.ok)return;const m=await r.json();if(m.meeting_date)dateEl.textContent=m.meeting_date;if(m.time_zone)timeEl.textContent=m.time_zone;}catch{}}
-  refreshMeeting(); setInterval(refreshMeeting,30000);
-  const form=document.querySelector('#registration'), status=document.querySelector('#status'), button=document.querySelector('#submit'), result=document.querySelector('#result'), newRegistration=document.querySelector('#new-registration');
+  const $=s=>document.querySelector(s), country=$('#country'), interest=$('#interest'), form=$('#registration'), status=$('#status'), button=$('#submit'), result=$('#result'), newRegistration=$('#new-registration');
+  window.COUNTRY_NAMES.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;country.append(o)});
+  const copyTargets={brand:'#brand',eyebrow:'#eyebrow',greeting:'#greeting',introduction:'#introduction','date_label':'#date-label','time_label':'#time-label',invitation:'#invitation',discussion:'#discussion',closing_note:'#closing-note',closing:'#closing','signup_notice':'#signup-notice','registration_heading':'#registration-heading','form_description':'#form-description','name_label':'#name-label','email_label':'#email-label','phone_label':'#phone-label','country_label':'#country-label','interest_label':'#interest-label','consent_text':'#consent-text','submit_label':'#submit','footer':'#footer','country_placeholder':'#country option[disabled]'};
+  function applyCopy(c={}){for(const [key,selector] of Object.entries(copyTargets))if(typeof c[key]==='string')$(selector).textContent=c[key];if(c.success_title)$('#result').dataset.title=c.success_title;if(c.success_note)$('#result').dataset.note=c.success_note;if(c.join_prompt)$('#result').dataset.prompt=c.join_prompt;if(c.join_button)$('#result').dataset.join=c.join_button;if(c.another_registration)newRegistration.textContent=c.another_registration;const options=String(c.interest_options||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);interest.replaceChildren(new Option('আগ্রহের বিষয় বেছে নিন','',{disabled:true,selected:true}));options.forEach(v=>interest.add(new Option(v,v)))}
+  function renderAd(m){if(!m.ads_enabled||!m.ad_code)return;const slot=$(`#ad-${m.ad_position||'before_form'}`);if(!slot)return;const frame=document.createElement('iframe');frame.title='Advertisement';frame.loading='lazy';frame.sandbox='allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox';frame.referrerPolicy='no-referrer';frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:14px system-ui;color:#555}img{max-width:100%;height:auto}</style></head><body>'+m.ad_code+'</body></html>';slot.append(frame);slot.hidden=false}
+  async function refreshMeeting(){try{const r=await fetch('/api/meeting',{cache:'no-store'});if(!r.ok)return;const m=await r.json();const c=m.copy||{};applyCopy(c);if(m.meeting_date)$('#meeting-date').textContent=m.meeting_date;if(m.time_zone)$('#meeting-time').textContent=m.time_zone;document.title=m.title||c.brand||document.title;renderAd(m)}catch{}}
+  refreshMeeting();
   let registrationComplete=false;
-  newRegistration.addEventListener('click',()=>{registrationComplete=false;form.reset();button.disabled=false;button.textContent='Register and get join link';result.hidden=true;newRegistration.hidden=true;status.textContent='';status.className='hint';form.elements.name.focus();});
-  form.addEventListener('submit',async e=>{
-    e.preventDefault(); status.textContent='তথ্য পাঠানো হচ্ছে…'; status.className='hint'; button.disabled=true; result.hidden=true;
-    const data=Object.fromEntries(new FormData(form).entries()); data.consent=form.elements.consent.checked;
-    try{
-      const response=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-      const answer=await response.json(); if(!response.ok)throw new Error(answer.error||'Registration সম্পন্ন হয়নি।');
-      status.textContent='';
-      result.replaceChildren(); const title=document.createElement('h3'); title.className='success-title'; title.textContent='✓ Registration সম্পন্ন হয়েছে'; const note=document.createElement('p'); note.className='success-note'; note.textContent='আপনার পূরণ করা তথ্য উপরে রাখা হয়েছে। আবার জমা না দিয়ে নিচের link থেকে আলোচনা সভায় যোগ দিন।'; const label=document.createElement('p'); label.textContent='আলোচনা সভায় যোগ দিতে:'; const link=document.createElement('a'); link.href=answer.join_url; link.target='_blank'; link.rel='noopener noreferrer'; link.textContent='Join discussion ↗'; result.append(title,note,label,link); result.hidden=false; registrationComplete=true; button.textContent='Registration সম্পন্ন ✓'; newRegistration.hidden=false;
-    }catch(err){status.textContent=err.message||'সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।'; status.className='hint error';}
-    finally{button.disabled=registrationComplete;}
-  });
-</script>
-</body>
-</html>
+  newRegistration.addEventListener('click',()=>{registrationComplete=false;form.reset();button.disabled=false;button.textContent='Register and get join link';result.hidden=true;newRegistration.hidden=true;status.textContent='';status.className='hint status';form.elements.name.focus()});
+  form.addEventListener('submit',async e=>{e.preventDefault();status.textContent='তথ্য পাঠানো হচ্ছে…';status.className='hint status';button.disabled=true;result.hidden=true;const data=Object.fromEntries(new FormData(form).entries());data.consent=form.elements.consent.checked;try{const response=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const answer=await response.json();if(!response.ok)throw new Error(answer.error||'Registration সম্পন্ন হয়নি।');status.textContent='';result.replaceChildren();const title=document.createElement('h3');title.textContent=result.dataset.title||'✓ Registration সম্পন্ন হয়েছে';const note=document.createElement('p');note.textContent=result.dataset.note||'আপনার তথ্য ফর্মে রাখা হয়েছে। নিচের link থেকে আলোচনায় যোগ দিন।';const label=document.createElement('p');label.textContent=result.dataset.prompt||'আলোচনা সভায় যোগ দিতে:';const link=document.createElement('a');link.className='join-link';link.href=answer.join_url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=result.dataset.join||'Join discussion ↗';result.append(title,note,label,link);result.hidden=false;registrationComplete=true;button.textContent='Registration সম্পন্ন ✓';newRegistration.hidden=false}catch(err){status.textContent=err.message||'সমস্যা হয়েছে। পরে আবার চেষ্টা করুন।';status.className='hint status error'}finally{button.disabled=registrationComplete}});
+</script></body></html>
 

@@ -12,20 +12,19 @@ export default async function handler(req, res) {
   const email = clean(p.email, 254).toLowerCase();
   const phone = clean(p.phone, 24);
   const country = clean(p.country, 100);
-  const role = clean(p.role, 80);
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+?[0-9 ()-]{7,24}$/.test(phone) || !country || !role || p.consent !== true) {
-    return json(res, 400, { error: 'নাম, সঠিক email, phone, country, ভূমিকা ও সম্মতি পূরণ করুন।' });
+  const interest = clean(p.interest, 120);
+  if (!name || !/^[^\s@]+@gmail\.com$/i.test(email) || !/^\+?[0-9 ()-]{7,24}$/.test(phone) || !country || !interest || p.consent !== true) {
+    return json(res, 400, { error: 'নাম, সঠিক Gmail address, phone, country, আগ্রহের বিষয় ও সম্মতি পূরণ করুন।' });
   }
   try {
     const client = db();
     const { data: meeting, error: meetingError } = await client.from('meeting_settings').select('join_url').eq('id', 'default').maybeSingle();
     if (meetingError) throw meetingError;
     if (!meeting?.join_url) return json(res, 409, { error: 'আয়োজক এখনো meeting/group link যোগ করেননি।' });
-    const { error } = await client.from('registrations').insert({ name, email, phone, country, role });
+    const { error } = await client.from('registrations').insert({ name, email, phone, country, interest });
     if (error) throw error;
     return json(res, 200, { ok: true, join_url: meeting.join_url });
   } catch {
     return json(res, 503, { error: 'Registration এখন সম্পন্ন করা যাচ্ছে না। পরে আবার চেষ্টা করুন।' });
   }
 }
-

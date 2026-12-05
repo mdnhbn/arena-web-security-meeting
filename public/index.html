@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1220">
-  <title>Arena OF Security — আলোচনা সভা</title>
+  <title>Arena Web Security Student Private Meeting</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--line:#293a53;--text:#edf4ff;--muted:#a7b6cc;--accent:#79f2c0;--blue:#90b7ff}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 84% 0,#17344a 0,transparent 44%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px}
@@ -13,7 +13,7 @@
 </head>
 <body>
 <main>
-  <div class="brand">Arena OF Security</div>
+  <div class="brand">Arena Web Security Student Private Meeting</div>
   <section class="card">
     <span class="tag">Cyber Security · Ethical Hacking</span>
     <h1>আসসালামু আলাইকুম সবাইকে।</h1>
@@ -33,14 +33,14 @@
     <div class="notice">অংশগ্রহণের ইচ্ছা থাকলে ফর্মটি পূরণ করুন। Submit করার পর discussion-এর join link দেখানো হবে। উপস্থিতি ঐচ্ছিক।</div>
     <div class="divider"></div>
     <h2>Join link পেতে register করুন</h2>
-    <p class="hint">নাম, email, phone number ও country private registration database-এ সংরক্ষিত হবে।</p>
+    <p class="hint">নাম, Gmail, phone number, country ও আগ্রহের বিষয় private registration database-এ সংরক্ষিত হবে।</p>
     <form id="registration">
       <label>আপনার নাম<input name="name" autocomplete="name" maxlength="100" required></label>
-      <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label>Gmail address<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@gmail.com" required></label>
       <label>Phone number (country code সহ)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" placeholder="যেমন: +8801XXXXXXXXX" pattern="\+?[0-9 ()-]{7,24}" required></label>
       <label>আপনি কোন দেশ থেকে join করবেন?<select name="country" id="country" required><option value="" selected disabled>দেশ বেছে নিন</option></select></label>
-      <label>Cyber Security-তে আপনার ভূমিকা<select name="role" required><option value="" selected disabled>একটি বেছে নিন</option><option>Student / Learner</option><option>Security professional</option><option>Developer</option><option>Researcher</option><option>Other</option></select></label>
-      <label class="consent"><input type="checkbox" name="consent" required><span>আমি সম্মতি দিচ্ছি যে registration পরিচালনার জন্য আমার নাম, email, phone number ও country private database-এ সংরক্ষণ করা হবে।</span></label>
+      <label>Cyber Security ও Ethical Hacking-এ আপনার আগ্রহ<select name="interest" required><option value="" selected disabled>আগ্রহের বিষয় বেছে নিন</option><option>Web Security</option><option>Ethical Hacking / Penetration Testing</option><option>Bug Bounty</option><option>Network Security</option><option>Blue Team / SOC</option><option>Digital Forensics</option><option>শেখার অভিজ্ঞতা ও সাধারণ আলোচনা</option><option>অন্যান্য</option></select></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span>আমি সম্মতি দিচ্ছি যে registration পরিচালনার জন্য আমার নাম, Gmail, phone number, country ও আগ্রহের বিষয় private database-এ সংরক্ষণ করা হবে।</span></label>
       <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <button id="submit" type="submit">Register and get join link</button>
     </form>
@@ -48,7 +48,7 @@
     <div id="result" class="success" hidden></div>
     <noscript><p class="error">এই form ব্যবহার করতে JavaScript চালু থাকতে হবে।</p></noscript>
   </section>
-  <footer>Arena OF Security · আলোচনা সভা</footer>
+  <footer>Arena Web Security Student Private Meeting</footer>
 </main>
 <script src="/countries.js"></script>
 <script>
@@ -72,4 +72,3 @@
 </script>
 </body>
 </html>
-

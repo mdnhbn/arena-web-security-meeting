@@ -10,7 +10,7 @@
   </style>
 </head>
 <body><main>
-  <div class="topline"><span id="brand">Arena Web Security Student Private Meeting</span><span>শিক্ষার্থীদের আলোচনা সভা</span></div>
+  <div class="topline"><span id="brand">Arena Web Security Student Private Meeting</span><span id="page-subtitle">শিক্ষার্থীদের আলোচনা সভা</span></div>
   <article class="card">
     <span class="eyebrow" id="eyebrow">Cyber Security · Ethical Hacking</span>
     <h1 id="greeting">আসসালামু আলাইকুম সবাইকে।</h1>
@@ -35,7 +35,7 @@
     <p id="status" class="hint status" role="status" aria-live="polite"></p>
     <div id="result" class="success" role="region" aria-live="polite" hidden></div>
     <button id="new-registration" class="secondary" type="button" hidden>অন্য কারও registration করুন</button>
-    <p class="privacy">আপনার registration তথ্য private database-এ সংরক্ষিত থাকবে।</p>
+    <p class="privacy" id="privacy-note">আপনার registration তথ্য private database-এ সংরক্ষিত থাকবে।</p>
     <noscript><p class="error">এই form ব্যবহার করতে JavaScript চালু থাকতে হবে।</p></noscript>
   </article><footer id="footer">Arena Web Security Student Private Meeting</footer>
 </main>
@@ -43,8 +43,8 @@
 <script>
   const $=s=>document.querySelector(s), country=$('#country'), interest=$('#interest'), form=$('#registration'), status=$('#status'), button=$('#submit'), result=$('#result'), newRegistration=$('#new-registration');
   window.COUNTRY_NAMES.forEach(name=>{const o=document.createElement('option');o.value=name;o.textContent=name;country.append(o)});
-  const copyTargets={brand:'#brand',eyebrow:'#eyebrow',greeting:'#greeting',introduction:'#introduction','date_label':'#date-label','time_label':'#time-label',invitation:'#invitation',discussion:'#discussion',closing_note:'#closing-note',closing:'#closing','signup_notice':'#signup-notice','registration_heading':'#registration-heading','form_description':'#form-description','name_label':'#name-label','email_label':'#email-label','phone_label':'#phone-label','country_label':'#country-label','interest_label':'#interest-label','consent_text':'#consent-text','submit_label':'#submit','footer':'#footer','country_placeholder':'#country option[disabled]'};
-  function applyCopy(c={}){for(const [key,selector] of Object.entries(copyTargets))if(typeof c[key]==='string')$(selector).textContent=c[key];if(c.success_title)$('#result').dataset.title=c.success_title;if(c.success_note)$('#result').dataset.note=c.success_note;if(c.join_prompt)$('#result').dataset.prompt=c.join_prompt;if(c.join_button)$('#result').dataset.join=c.join_button;if(c.another_registration)newRegistration.textContent=c.another_registration;const options=String(c.interest_options||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);interest.replaceChildren(new Option('আগ্রহের বিষয় বেছে নিন','',{disabled:true,selected:true}));options.forEach(v=>interest.add(new Option(v,v)))}
+  const copyTargets={brand:'#brand',page_subtitle:'#page-subtitle',eyebrow:'#eyebrow',greeting:'#greeting',introduction:'#introduction','date_label':'#date-label','time_label':'#time-label',invitation:'#invitation',discussion:'#discussion',closing_note:'#closing-note',closing:'#closing','signup_notice':'#signup-notice','registration_heading':'#registration-heading','form_description':'#form-description','name_label':'#name-label','email_label':'#email-label','phone_label':'#phone-label','country_label':'#country-label','interest_label':'#interest-label','consent_text':'#consent-text','submit_label':'#submit','footer':'#footer','country_placeholder':'#country option[disabled]',privacy_note:'#privacy-note'};
+  function applyCopy(c={}){for(const [key,selector] of Object.entries(copyTargets))if(typeof c[key]==='string')$(selector).textContent=c[key];if(c.success_title)$('#result').dataset.title=c.success_title;if(c.success_note)$('#result').dataset.note=c.success_note;if(c.join_prompt)$('#result').dataset.prompt=c.join_prompt;if(c.join_button)$('#result').dataset.join=c.join_button;if(c.another_registration)newRegistration.textContent=c.another_registration;const options=String(c.interest_options||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);interest.replaceChildren(new Option(c.interest_placeholder||'আগ্রহের বিষয় বেছে নিন','',{disabled:true,selected:true}));options.forEach(v=>interest.add(new Option(v,v)))}
   function renderAd(m){if(!m.ads_enabled||!m.ad_code)return;const slot=$(`#ad-${m.ad_position||'before_form'}`);if(!slot)return;const frame=document.createElement('iframe');frame.title='Advertisement';frame.loading='lazy';frame.sandbox='allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox';frame.referrerPolicy='no-referrer';frame.srcdoc='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;font:14px system-ui;color:#555}img{max-width:100%;height:auto}</style></head><body>'+m.ad_code+'</body></html>';slot.append(frame);slot.hidden=false}
   async function refreshMeeting(){try{const r=await fetch('/api/meeting',{cache:'no-store'});if(!r.ok)return;const m=await r.json();const c=m.copy||{};applyCopy(c);if(m.meeting_date)$('#meeting-date').textContent=m.meeting_date;if(m.time_zone)$('#meeting-time').textContent=m.time_zone;document.title=m.title||c.brand||document.title;renderAd(m)}catch{}}
   refreshMeeting();

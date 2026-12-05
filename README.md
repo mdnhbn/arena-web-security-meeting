@@ -1,6 +1,6 @@
 # Arena Web Security meeting registration
 
-GitHub Pages-এ রাখা static page + Google Apps Script backend। Apps Script registration নাম, email ও role একটি private Google Sheet-এ রাখে এবং সফল submission-এর পরে Meet link দেখায়।
+GitHub Pages-এ রাখা static page + Google Apps Script backend। Apps Script registration-এর নাম, email, phone number, country ও role একটি private Google Sheet-এ রাখে এবং সফল submission-এর পরে Meet link দেখায়।
 
 ## 1. Meet link ও backend তৈরি করুন
 
@@ -15,11 +15,11 @@ GitHub Pages-এ রাখা static page + Google Apps Script backend। Apps S
 
 ## 3. GitHub-এ প্রকাশ করুন
 
-এই ফোল্ডারের `index.html` GitHub repository-র root-এ রাখুন; `Code.gs`-কে Apps Script project-এ রাখুন (এটি GitHub-এ রাখার দরকার নেই)। GitHub repository-তে **Settings → Pages** থেকে `Deploy from a branch` বেছে `main` এবং `/ (root)` publish করুন। প্রকাশিত Pages URL participants-দের দিন।
+`index.html` GitHub repository-র root-এ রাখুন; `Code.gs`-কে Apps Script project-এ রাখুন। GitHub repository-তে **Settings → Pages** থেকে `Deploy from a branch` বেছে `main` এবং `/ (root)` publish করুন। প্রকাশিত Pages URL participants-দের দিন।
 
 ## Form-এ কী সংগ্রহ হয়
 
-নাম, email, ভূমিকা এবং consent। Email শুধু registration পরিচালনার জন্য ব্যবহার করুন এবং Sheet access সীমিত রাখুন। Apps Script-এ basic validation ও honeypot spam field আছে; production-এ বেশি registration বা abuse হলে CAPTCHA/stronger rate limit যোগ করুন।
+নাম, email, phone number, country, ভূমিকা এবং consent। এসব personal information private Google Sheet-এ থাকবে, public GitHub repository-তে নয়। Email/phone শুধু registration পরিচালনার জন্য ব্যবহার করুন এবং Sheet access সীমিত রাখুন। Apps Script-এ basic validation ও honeypot spam field আছে; production-এ বেশি registration বা abuse হলে CAPTCHA/stronger rate limit যোগ করুন।
 
 > Meet URL submit করার পর দেখালেও এটি password gate নয়—link পেলে participant সেটি অন্যদের সঙ্গে share করতে পারেন।
 
